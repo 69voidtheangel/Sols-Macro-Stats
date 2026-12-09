@@ -1,0 +1,14 @@
+services:
+  sols-macro-stats:
+    build: .
+    container_name: sols-macro-stats
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /data/sols_macro_stats.sqlite3
+    volumes:
+      - sols-macro-stats-data:/data
+
+volumes:
+  sols-macro-stats-data:
