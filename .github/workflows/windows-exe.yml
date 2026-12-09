@@ -1,0 +1,29 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+      - name: Build executable
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onefile --console --name SolsMacroStats --add-data "config;config" --collect-all discord --collect-all aiohttp --collect-all dotenv bot/main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SolsMacroStats-Windows-x64
+          path: dist/SolsMacroStats.exe
+          if-no-files-found: error
