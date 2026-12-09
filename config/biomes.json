@@ -1,0 +1,160 @@
+{
+  "source_note": "Bundled starter registry: 11 regular, 5 rare, 5 limited, 5 collaboration, and 2 other event biomes. Registry data is seeded per Discord server without overwriting existing aliases or custom entries.",
+  "biomes": [
+    {
+      "name": "Normal",
+      "category": "Regular",
+      "aliases": []
+    },
+    {
+      "name": "Windy",
+      "category": "Regular",
+      "aliases": []
+    },
+    {
+      "name": "Snowy",
+      "category": "Regular",
+      "aliases": []
+    },
+    {
+      "name": "Rainy",
+      "category": "Regular",
+      "aliases": []
+    },
+    {
+      "name": "Sandstorm",
+      "category": "Regular",
+      "aliases": []
+    },
+    {
+      "name": "Hell",
+      "category": "Regular",
+      "aliases": []
+    },
+    {
+      "name": "Starfall",
+      "category": "Regular",
+      "aliases": []
+    },
+    {
+      "name": "Heaven",
+      "category": "Regular",
+      "aliases": []
+    },
+    {
+      "name": "Lost Forest",
+      "category": "Regular",
+      "aliases": [
+        "The Lost Forest"
+      ]
+    },
+    {
+      "name": "Corruption",
+      "category": "Regular",
+      "aliases": []
+    },
+    {
+      "name": "Null",
+      "category": "Regular",
+      "aliases": []
+    },
+    {
+      "name": "Glitched",
+      "category": "Rare",
+      "aliases": []
+    },
+    {
+      "name": "Dreamspace",
+      "category": "Rare",
+      "aliases": []
+    },
+    {
+      "name": "Cyberspace",
+      "category": "Rare",
+      "aliases": []
+    },
+    {
+      "name": "Singularity",
+      "category": "Rare",
+      "aliases": []
+    },
+    {
+      "name": "The Radiant Forest",
+      "category": "Rare",
+      "aliases": [
+        "Radiant Forest"
+      ]
+    },
+    {
+      "name": "Pumpkin Moon",
+      "category": "Limited",
+      "aliases": []
+    },
+    {
+      "name": "Graveyard",
+      "category": "Limited",
+      "aliases": []
+    },
+    {
+      "name": "Blazing Sun",
+      "category": "Limited",
+      "aliases": []
+    },
+    {
+      "name": "Blood Rain",
+      "category": "Limited",
+      "aliases": []
+    },
+    {
+      "name": "Aurora",
+      "category": "Limited",
+      "aliases": []
+    },
+    {
+      "name": "Eggland",
+      "category": "Event",
+      "aliases": []
+    },
+    {
+      "name": "Incinerator",
+      "category": "Event",
+      "aliases": []
+    },
+    {
+      "name": "うっせぇわ (Usseewa)",
+      "category": "Collaboration",
+      "aliases": [
+        "Usseewa"
+      ]
+    },
+    {
+      "name": "唱 (Show)",
+      "category": "Collaboration",
+      "aliases": [
+        "Ado's Show",
+        "Show (Ado)"
+      ]
+    },
+    {
+      "name": "ビバリウム (Vivarium)",
+      "category": "Collaboration",
+      "aliases": [
+        "Vivarium"
+      ]
+    },
+    {
+      "name": "踊 (Odo)",
+      "category": "Collaboration",
+      "aliases": [
+        "Odo"
+      ]
+    },
+    {
+      "name": "モンストロ (Monstruo)",
+      "category": "Collaboration",
+      "aliases": [
+        "Monstruo"
+      ]
+    }
+  ]
+}
