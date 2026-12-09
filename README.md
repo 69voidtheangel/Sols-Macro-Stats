@@ -24,35 +24,80 @@ The invite installs the shared Discord application; it does not host the bot pro
 
 ## Biome registry
 
-The source bundle includes 28 entries: 11 Regular, 5 Rare, 5 Limited, 5 Collaboration, and 2 Event biomes. See `config/biomes.json` in the source bundle.
+The bundled registry has 28 entries: 11 Regular, 5 Rare, 5 Limited, 5 Collaboration, and 2 Event biomes. See [config/biomes.json](config/biomes.json).
 
 ## Use the shared bot
 
 1. Invite it using the link above.
-2. Give it View Channel and Read Message History in each macro webhook source channel.
-3. Run `/channel add` for each source channel.
-4. Create a statistics channel. Deny Send Messages to `@everyone`; allow the bot View Channel, Read Message History, Send Messages, Embed Links, and Manage Messages.
-5. Run `/stats set-channel` and select the statistics channel.
-6. Use `/stats show` and `/stats refresh` to check the display.
+2. In each macro webhook source channel, give the bot **View Channel** and **Read Message History**.
+3. Run `/channel add` and select each source channel. The bot begins watching new messages; it does not import old history automatically.
+4. To import older messages, run `/channel scan` for each monitored source channel.
+5. Create a statistics channel. Deny **Send Messages** to `@everyone`; allow the bot **View Channel**, **Read Message History**, **Send Messages**, **Embed Links**, and **Manage Messages**.
+6. Run `/stats set-channel` and select the statistics channel.
+
+The bot automatically updates the statistics message as webhook detections arrive. Use `/stats show` for a private snapshot and `/stats refresh` to force an update.
+
+### Slash commands
+
+| Command | Purpose |
+|---|---|
+| `/channel add` | Start monitoring a source channel |
+| `/channel remove` | Stop monitoring a channel; previously recorded statistics remain |
+| `/channel list` | List monitored channels |
+| `/channel scan` | Import existing webhook embed history from a monitored channel |
+| `/stats set-channel` | Choose the statistics output channel |
+| `/stats show` | Show a private statistics snapshot |
+| `/stats refresh` | Refresh the public statistics embed |
+| `/biome list` | List registered biomes |
+| `/biome register` | Add a biome and optional comma-separated aliases |
+| `/biome add-alias` | Add aliases to an existing biome |
+| `/biome override` | Set a displayed all-time count without deleting automatic detections |
+| `/biome clear-override` | Remove a manual count override |
+| `/biome unknown` | Review recent unmatched webhook embeds |
 
 Configuration commands require **Manage Server**. The bot does not need Administrator, Manage Webhooks, or Manage Channels.
 
 ## Source code and self-hosting
 
-Download **[SolsMacroStats-Source.zip](SolsMacroStats-Source.zip)** for the complete Python project, tests, PowerShell setup scripts, Docker files, and GitHub Actions workflows.
+Use GitHub's **Code → Download ZIP** button or clone this repository:
 
-People who self-host must create their own Discord application and use their own bot token. Never share the maintainer's token or `.env` file.
+```powershell
+git clone https://github.com/69voidtheangel/Sols-Macro-Stats.git
+cd Sols-Macro-Stats
+```
+
+People who self-host must create their own Discord application and use their own bot token. Never share the maintainer's token or `.env` file. If you only want to use the shared public bot, invite it instead; you do not need to run a separate copy.
 
 ### Windows 11 setup
 
 1. Install Python 3.11+ from <https://www.python.org/downloads/windows/> and enable **Add python.exe to PATH**.
-2. Extract the source bundle and open PowerShell in the `SolsMacroStats` folder.
+2. Open PowerShell in the cloned/extracted project directory.
 3. Run `./setup.ps1`.
 4. Edit `.env` and set `DISCORD_TOKEN` to your own bot token.
-5. Enable **Message Content Intent** under Developer Portal → Bot → Privileged Gateway Intents.
+5. In Developer Portal → Bot → Privileged Gateway Intents, enable **Message Content Intent**.
 6. Run `./start.ps1` and keep the process running.
 
-For shared public use, the maintainer runs one instance continuously; people who invite the shared application do not run a copy. Do not run multiple instances with the same token simultaneously.
+The bot registers its slash commands on startup. Set `DEV_GUILD_ID` in `.env` to a test server ID for faster guild-only command sync during development; leave it blank for global sync.
+
+### Docker
+
+Create a local `.env` from `.env.example`, set your token, then run:
+
+```powershell
+docker compose up -d --build
+```
+
+The Compose file stores the SQLite database in a persistent Docker volume.
+
+### Build a Windows executable
+
+On Windows with Python installed, run:
+
+```powershell
+./build-windows.ps1
+```
+
+The executable is created in `dist/SolsMacroStats.exe`. The GitHub Actions workflow can also build it when manually dispatched or when a `v*` tag is pushed.
 
 ## Required Discord configuration
 
@@ -64,5 +109,5 @@ Bot permissions: View Channels, Read Message History, Send Messages, Embed Links
 
 - Never commit `.env`, SQLite databases, bot tokens, or private configuration.
 - If a token is exposed, reset it in Discord Developer Portal immediately.
-- See [SECURITY.md](SolsMacroStats-Source.zip) in the source bundle for reporting guidance.
+- See [SECURITY.md](SECURITY.md) for reporting guidance.
 - No open-source license has been selected. Public visibility alone does not grant redistribution rights; ask the maintainer before redistributing modified copies.
