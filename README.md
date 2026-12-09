@@ -2,13 +2,29 @@
 
 A Discord bot that tracks all-time Sol's RNG biome detections from webhook embeds in channels configured by each Discord server.
 
-> Unofficial community project. Not affiliated with Roblox, Or Sol's RNG.
+> Unofficial community project. Not affiliated with Roblox or Sol's RNG.
 
 ## Invite the bot
 
 **[Add Sol's Macro Stats to your Discord server](https://discord.com/oauth2/authorize?client_id=1580283839312433254&scope=bot%20applications.commands&permissions=93184)**
 
-The invite installs the shared Discord application; it does not host the bot process. The maintainer must keep one instance running on an always-on PC or hosted server. Each server has its own monitored channels, biome registry, detections, overrides, and statistics, separated by Discord server ID.
+The invite installs the shared Discord application; it does not host the bot process.
+
+### 24/7 availability while the maintainer's PC is on
+
+Until a hosted server is set up, the shared bot is intended to run continuously from the maintainer's Windows PC. **It should be available around the clock whenever that PC is powered on, connected to the internet, and the Sol's Macro Stats EXE is running.**
+
+For reliable operation:
+
+- Start the EXE after turning on or restarting the PC.
+- Leave its console window open; closing it stops the bot.
+- Prevent Windows from going to sleep while you want the bot online. A locked screen is fine; sleep, shutdown, restart, or loss of internet will disconnect it.
+- If the bot disconnects or the PC restarts, launch the EXE again. The bot reconnects to Discord and uses its persistent database/checkpoints to resume monitoring.
+- The bot cannot collect new webhook messages while it is offline. Its catch-up feature can scan messages posted during downtime when the bot comes back, provided it still has permission to view the source channel and read message history.
+
+This is a temporary self-hosting arrangement, not independent cloud hosting: availability depends on the maintainer's PC, power, internet connection, and the bot process staying running. A hosted server will be the next step for availability that does not depend on the PC.
+
+Each server has its own monitored channels, biome registry, detections, overrides, and statistics, separated by Discord server ID.
 
 ## Features
 
