@@ -2,7 +2,7 @@
 
 A Discord bot that tracks all-time Sol's RNG biome detections from webhook embeds in channels configured by each Discord server.
 
-> Unofficial community project. Not affiliated with Roblox or Sol's RNG.
+> Unofficial community project. Not affiliated with ANY macros in the sols rng macroing community.
 
 ## Invite the bot
 
